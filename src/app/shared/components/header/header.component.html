@@ -1,0 +1,24 @@
+<header class="bg-yellow-100 sticky w-full top-0 z-[999]">
+  <div class="p-3 lg:p-4 pb-0 lg:pb-0 max-w-7xl m-auto flex gap-3 items-center">
+    <img routerLink="/" src="assets/logo.png" alt="Logo" class="w-14 cursor-pointer">
+    <input type="text" placeholder="Buscar producto" class="w-full rounded-3xl px-5 py-2">
+    <div class="relative">
+      <span class="absolute top-[-7px] right-[-3px] bg-yellow-500 p-1 w-5 h-5 font-bold flex items-center justify-center text-xs rounded-full">{{cartItemsCount}}</span>
+      <a [routerLink]="['/cart']">
+        <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 256 256" height="33" width="33"
+          xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M220.61,60.16A6,6,0,0,0,216,58H53L47.83,29.5A14,14,0,0,0,34.05,18H16a6,6,0,0,0,0,12h18a2,2,0,0,1,2,1.64l25.51,140.3a21.93,21.93,0,0,0,6.24,11.77A26,26,0,1,0,105.89,190h52.22A26,26,0,1,0,180,178H83.17a10,10,0,0,1-9.84-8.21L69.73,150H188.1a22,22,0,0,0,21.65-18.06L221.9,65.07A6,6,0,0,0,220.61,60.16ZM98,204a14,14,0,1,1-14-14A14,14,0,0,1,98,204Zm96,0a14,14,0,1,1-14-14A14,14,0,0,1,194,204Zm3.94-74.21A10,10,0,0,1,188.1,138H67.55L55.19,70H208.81Z">
+          </path>
+        </svg>
+      </a>
+    </div>
+  </div>
+  <ul class="max-w-7xl m-auto flex gap-3 items-center p-3 overflow-x-auto">
+    @for(subcategory of subcategories; track $index) {
+      <li [routerLink]="subcategory" class="py-2 text-gray-400 underline text-sm rounded-full cursor-pointer whitespace-nowrap">{{subcategory}}</li>
+    } @empty {
+      <li class="py-2 text-gray-400 underline text-sm rounded-full cursor-pointer whitespace-nowrap">Loading...</li>
+    }
+  </ul>
+</header>

@@ -1,0 +1,44 @@
+<div class="max-w-7xl m-auto flex my-5 lg:flex gap-6 px-2 flex-col">
+    <div>
+       <h1 class="text-3xl mb-2">¡Gracias por su compra, {{order.profile.firstName}}!</h1>
+       <p>En unos minutos le llegará un correo de confirmación</p>
+       <p>Su número de compra es <span class="font-bold">{{order.orderId}}</span></p>
+    </div>
+    <div>
+      <p class="text-2xl mb-2 font-bold">Datos personales</p>
+      <span>{{order.profile.firstName}} {{order.profile.lastName}}</span><br>
+      <span>{{order.profile.email}}</span>
+    </div>
+    <div>
+      <p class="text-2xl mb-2 font-bold">Dirección de envío</p>
+      <span>{{order.shipping.address}}</span><br>
+      <span>{{order.shipping.city}}, {{order.shipping.state}}</span>
+    </div>
+    <div>
+      <p class="text-2xl mb-2 font-bold">Método de pago</p>
+      <span>{{order.payment.paymentMethod}}</span>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <p class="text-2xl mb-2 font-bold">Productos</p>
+      <div class="flex flex-col gap-2">
+        @for(item of order.items; track $index) {
+          <div class="flex gap-2">
+            <img [src]="item.product.image" [alt]="item.product.name" class="w-20 h-20">
+            <div>
+              <div class="flex gap-2">
+                <p class="font-bold">{{item.product.name}}</p> x {{item.quantity}}
+              </div>
+              <p>{{item.product.sellingPrice | currency}}</p>
+            </div>
+          </div>
+        }
+      </div>
+      <div>
+       <p class="text-md"><span class="font-bold">Envío:</span> Gratis</p>
+       <p class="text-md"><span class="font-bold">Subtotal:</span> {{order.total | currency}}</p>
+       <p class="text-2xl"><span class="font-bold">Total:</span> {{order.total | currency}}</p>
+      </div>
+    </div>
+</div>
+

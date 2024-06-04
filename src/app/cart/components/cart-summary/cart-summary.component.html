@@ -1,0 +1,11 @@
+<div class="rounded-md bg-white p-10">
+    <p class="text-lg font-bold">Productos <span class="text-gray-500 text-sm">({{itemsCount}})</span></p>
+    <p class="text-lg font-bold">Subtotal: <span class="text-gray-500 text-sm">{{total | currency}}</span></p>
+    <p class="text-lg font-bold mb-5">Envío: <span class="text-gray-500 text-sm">Gratis</span></p>
+    <p class="text-lg font-bold">Total: <span class="text-gray-500 text-sm">{{total | currency}}</span></p>
+    <a class="text-yellow-500 font-bold underline" [routerLink]="['/cart']" *ngIf="!isCartPage">Volver al carrito</a>
+</div>
+<button class="mt-4 bg-yellow-500 w-full p-2 rounded-sm font-bold cursor-pointer" [routerLink]="['profile']" *ngIf="isCartPage">Continuar compra</button>
+<button class="mt-4 bg-yellow-500 w-full p-2 rounded-sm font-bold cursor-pointer" (click)="setOrder()" *ngIf="isOrderFinished">Finalizar compra</button>
+
+

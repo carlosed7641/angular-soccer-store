@@ -1,0 +1,17 @@
+
+<form class="bg-white p-5 flex flex-col gap-4" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <h2 class="text-2xl">{{title}}</h2>
+  @for(field of fields; track $index) {
+    <label class="font-bold cursor-pointer">
+      {{field | formatFieldName}}:
+      <input type="text" class="border rounded-md w-full mt-1 p-1 font-normal"
+        [formControlName]="field"
+        [placeholder]="field | formatFieldName">
+    </label>
+    <span class="text-red-500" *ngIf="fieldErrors(field)">Campo requerido o incorrecto</span>
+  }
+  <div class="flex justify-between">
+    <a *ngIf="previousStep" (click)="goToPreviuosStep()" class="w-fit p-2 font-bold rounded-sm bg-yellow-500 cursor-pointer">Volver</a>
+    <button type="submit" class="w-fit p-2 font-bold rounded-sm bg-yellow-500">Continuar</button>
+  </div>
+</form>

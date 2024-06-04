@@ -1,0 +1,7 @@
+<div class="flex gap-4 justify-between flex-wrap lg:flex-nowrap">
+  @for (brand of brands; track $index) {
+      <div class="bg-white p-8 rounded-full hover:scale-95 cursor-pointer shadow-md">
+        <img class="w-10 h-10 lg:w-auto lg:h-auto" [src]="brand.image" [alt]="brand.name" [title]="brand.name" />
+      </div>
+  }
+</div>

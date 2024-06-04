@@ -1,0 +1,8 @@
+<ul class="bg-white p-5 flex flex-col gap-4">
+  <h2 class="text-2xl">Selecciona un método de pago</h2>
+  @for (option of paymentMethods; track $index) {
+    <li class="bg-gray-100 p-3 font-bold rounded-sm hover:bg-yellow-300 cursor-pointer"
+    (click)="selectPaymentMethod(option)"
+    [ngClass]="{'bg-yellow-300': selectedPaymentMethod === option}">{{option}}</li>
+ }
+</ul>

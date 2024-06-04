@@ -1,0 +1,10 @@
+<div class="max-w-7xl m-auto grid my-5 lg:flex gap-4 px-2">
+  <div class="lg:w-2/3">
+   <router-outlet />
+  </div>
+  @if(quantityItems > 0) {
+    <div class="lg:w-1/3">
+      <app-cart-summary />
+    </div>
+  }
+</div>

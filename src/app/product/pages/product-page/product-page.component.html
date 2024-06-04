@@ -1,0 +1,18 @@
+@if(loading) {
+  <div>Loading...</div>
+} @else {
+  <div class="max-w-7xl m-auto grid my-5 lg:grid-cols-2 gap-4">
+    <img [src]="product?.image" [alt]="product?.name">
+    <div class="flex flex-col py-5 px-2.5 gap-4">
+      <h1 class="text-xl lg:text-3xl font-bold">{{ product?.name }}</h1>
+      <div class="flex items-center gap-4">
+        <p class="text-xl font-bold text-yellow-500">{{ product?.sellingPrice | currency }}</p>
+        <p class="text-xs lg:text-sm text-gray-400 line-through">{{ product?.listPrice | currency }}</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <input type="number" #quantity class="text-center w-[80px] py-2 border-2 border-yellow-400 rounded-md" value="1" min="1" [max]="product?.stock">
+        <button class="bg-yellow-500 text-white px-4 py-2 rounded-lg font-bold" (click)="addToCart(quantity.value)">Agregar al carrito</button>
+      </div>
+    </div>
+  </div>
+}

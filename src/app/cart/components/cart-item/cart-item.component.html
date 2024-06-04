@@ -1,0 +1,12 @@
+<div class="flex justify-between items-center bg-white p-6 gap-2 rounded-md shadow-sm mb-5">
+  <div class="flex items-center gap-3 cursor-pointer w-1/3" (click)="redirectToProduct()">
+    <img [src]="item.product.image" class="w-20" />
+    <p>{{item.product.name}}</p>
+  </div>
+  <input class="text-center w-[80px] py-1 border-2 border-yellow-400 rounded-md"
+  type="number" min="1" [max]="item.product.stock" [value]="item.quantity" #quantity (change)="updateQuantity(quantity.value)">
+  <p>{{item.product.sellingPrice | currency}}</p>
+  <div class="cursor-pointer"(click)="removeItem()">
+    <span class="font-bold">X</span>
+  </div>
+</div>

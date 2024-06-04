@@ -1,0 +1,7 @@
+@for (item of cart; track $index) {
+  <app-cart-item [item]="item" />
+} @empty {
+  <div class="text-center text-gray-500">
+    Your cart is empty
+  </div>
+}

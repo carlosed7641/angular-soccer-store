@@ -1,0 +1,5 @@
+<picture>
+  <source media="(max-width: 767px)" [srcset]="[banner?.src?.mobile]" />
+  <source media="(min-width: 768px)" [srcset]="[banner?.src?.desktop]" />
+  <img [src]="[banner?.src?.mobile]" [alt]="[banner?.title]" />
+</picture>
