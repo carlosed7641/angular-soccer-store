@@ -9,16 +9,16 @@ const routes: Routes = [
     component: HomePageComponent,
   },
   {
+    path: 'cart',
+    loadChildren: () => import('./cart/cart.module').then(m => m.CartModule)
+  },
+  {
     path: ':subcategory',
     loadComponent: () => import('./subcategory/pages/subcategory-page/subcategory-page.component').then(m => m.SubcategoryPageComponent)
   },
   {
     path: ':name/p/:productId',
     loadChildren: () => import('./product/product.module').then(m => m.ProductModule)
-  },
-  {
-    path: 'cart',
-    loadChildren: () => import('./cart/cart.module').then(m => m.CartModule)
   },
   {
     path: 'order-placed',
