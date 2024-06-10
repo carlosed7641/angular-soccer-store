@@ -2,6 +2,8 @@ import { Component, Input, OnInit, inject } from '@angular/core';
 import { ProductService } from '../../../product/services/product.service';
 import { Collection } from '../../../product/interfaces/collections.interface';
 
+const cachedCollections: { [key: string]: Collection | null } = {}
+
 @Component({
   selector: 'app-collection',
   templateUrl: './collection.component.html',
@@ -18,11 +20,15 @@ export class CollectionComponent implements OnInit {
 
   ngOnInit(): void {
 
-    if (!this.collectionId) throw new Error('Attribute collectionId is required');
+    if (cachedCollections[this.collectionId]) {
+      this.collection = cachedCollections[this.collectionId];
+      return;
+    }
 
     this.productService.getCollectionById(this.collectionId)
       .subscribe(collection => {
         this.collection = collection;
+        cachedCollections[this.collectionId] = this.collection;
       });
   }
 

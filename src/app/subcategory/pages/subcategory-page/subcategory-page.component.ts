@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { switchMap } from 'rxjs';
-import { SubcategoriesService } from '../../../shared/services/subcategories.service';
+import { of, switchMap } from 'rxjs';
+import { SubcategoriesService, Subcategory } from '../../../shared/services/subcategories.service';
 import { ProductModule } from '../../../product/product.module';
 import { Product } from '../../../product/interfaces/collections.interface';
 
@@ -9,6 +9,8 @@ export interface ProductResponse {
   total: number;
   products: Product[];
 }
+
+const cachedProducts: { [key: string]: ProductResponse | null } = {}
 
 @Component({
   standalone: true,
@@ -21,14 +23,28 @@ export class SubcategoryPageComponent {
 private activatedRoute: ActivatedRoute = inject(ActivatedRoute);
 private subcategoriesService: SubcategoriesService = inject(SubcategoriesService);
 public products: ProductResponse | null = null;
+public subcategory!: string;
 
 
 ngOnInit() {
+  // console.log('SubcategoryPageComponent initialized', cachedProducts);
   this.activatedRoute.params
   .pipe(
-   switchMap(({subcategory}) => this.subcategoriesService.getProductBySubcategory(subcategory)
+   switchMap(({subcategory}) => {
+    if (cachedProducts[subcategory]) {
+      this.products = cachedProducts[subcategory];
+      return of(null);
+    }
+    this.subcategory = subcategory;
+    return this.subcategoriesService.getProductBySubcategory(subcategory)
+   }
   ))
-  .subscribe(products => this.products = products)
+  .subscribe(products => {
+    if (products) {
+      cachedProducts[this.subcategory] = products;
+      this.products = products;
+    }
+  })
 
 }
 
